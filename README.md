@@ -145,6 +145,17 @@ npm run test:e2e                                # e2e
    Cada nova migration precisa ir para produção **antes** do deploy do código que depende dela. Se não for, a API do Supabase devolve `PGRST205` (tabela não encontrada).
 3. Na Vercel, configure `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` e use Node 22.
 
+### Keep-alive do banco
+
+No plano gratuito, o Supabase pausa o projeto depois de 7 dias sem atividade. O workflow [`supabase-keep-alive.yml`](.github/workflows/supabase-keep-alive.yml) chama a RPC `keep_alive` (`select 1`, liberada só para a chave pública) a cada 5 dias: cron `0 12 */5 * *`, ou seja, dias 1, 6, 11, 16, 21, 26 e 31 às 9h de Brasília.
+
+- Cadastre os secrets em **Settings › Secrets and variables › Actions**: `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY`, com os mesmos valores da Vercel.
+- Aplique a migration (`npx supabase db push`) antes do primeiro disparo. Sem ela, a chamada falha com `PGRST202`.
+- O agendamento só roda a partir da branch `main`. Para testar, use **Actions › Supabase keep-alive › Run workflow**.
+- Se a chamada falhar mesmo depois de 3 novas tentativas, o job fica vermelho e o GitHub avisa por e-mail.
+- O GitHub pode atrasar ou pular execuções agendadas. Se um job falhar ou não rodar, dispare manualmente para não passar dos 7 dias.
+- Em repositório público, o GitHub desativa workflows agendados depois de 60 dias sem atividade no repo. Se isso acontecer, reative na aba **Actions**.
+
 ---
 
 ## Regras de negócio
