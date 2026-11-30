@@ -149,7 +149,7 @@ npm run test:e2e                                # e2e
 
 No plano gratuito, o Supabase pausa o projeto depois de 7 dias sem atividade. O workflow [`supabase-keep-alive.yml`](.github/workflows/supabase-keep-alive.yml) chama a RPC `keep_alive` (`select 1`, liberada só para a chave pública) a cada 5 dias: cron `0 12 */5 * *`, ou seja, dias 1, 6, 11, 16, 21, 26 e 31 às 9h de Brasília.
 
-- Cadastre os secrets em **Settings › Secrets and variables › Actions**: `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY`, com os mesmos valores da Vercel.
+- Cadastre os secrets `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` no environment **`env-prod`** (Settings › Environments), com os mesmos valores da Vercel. O job declara `environment: env-prod`; secrets de outro environment não chegam ao job.
 - Aplique a migration (`npx supabase db push`) antes do primeiro disparo. Sem ela, a chamada falha com `PGRST202`.
 - O agendamento só roda a partir da branch `main`. Para testar, use **Actions › Supabase keep-alive › Run workflow**.
 - Se a chamada falhar mesmo depois de 3 novas tentativas, o job fica vermelho e o GitHub avisa por e-mail.
