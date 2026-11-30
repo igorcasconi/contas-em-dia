@@ -12,8 +12,8 @@ Decisões: [context.md](./context.md).
 
 ## Goals
 
-- [ ] Banco de produção nunca fica > 5 dias sem atividade enquanto o workflow estiver ativo
-- [ ] Falha da chamada é visível (job vermelho + e-mail do GitHub)
+- [x] Banco de produção nunca fica > 5 dias sem atividade enquanto o workflow estiver ativo
+- [x] Falha da chamada é visível (job vermelho + e-mail do GitHub)
 
 ## Out of Scope
 
@@ -84,4 +84,4 @@ Decisões: [context.md](./context.md).
 
 - [x] `npm run test:int` passa com o novo teste de `keep_alive`
 - [x] Workflow válido (sintaxe) e sem uso de secret key
-- [ ] Após merge + secrets + `db push`: disparo manual termina verde
+- [x] Após merge + secrets + `db push`: disparo manual termina verde
