@@ -12,6 +12,9 @@ const clientOptions = { auth: { persistSession: false, autoRefreshToken: false }
 /** Client com secret key (ignora RLS) — só para preparar cenários nos testes. */
 export const admin = createClient<Database>(url, secretKey, clientOptions);
 
+/** Client com publishable key e sem sessão (role anon). */
+export const anon = createClient<Database>(url, publishableKey, clientOptions);
+
 /** Cria usuário confirmado e retorna um client autenticado como ele. */
 export const createTestUser = async () => {
   const email = `test-${crypto.randomUUID()}@example.com`;
