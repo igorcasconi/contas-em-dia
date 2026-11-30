@@ -208,6 +208,9 @@ isOneToOne: false
 "insert_payment":
 { Args: { "p_bank_id": string,"p_bill_id": string,"p_kind": string,"p_total_cents": number,"p_user_id": string }; Returns: string
                            },
+"keep_alive":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "pay_bill":
 { Args: { "p_amount_cents"?: number,"p_bill_id": string }; Returns: string
                            },
