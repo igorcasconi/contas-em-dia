@@ -204,7 +204,7 @@ No plano gratuito, o Supabase pausa o projeto depois de 7 dias sem atividade. O 
 
 ### Registrar pagamento (Início › Adicionar pagamento)
 
-- **Boleto**: só aparecem boletos ativos ainda não pagos no mês. Boleto fixo mostra o valor cadastrado. Boleto variável pede o valor do mês.
+- **Boleto**: só aparecem boletos ativos ainda não pagos no mês. Boleto fixo mostra o valor cadastrado; marcando **Alterar valor deste mês**, informa outro valor (ex.: juros por atraso) só para este pagamento, sem mudar o cadastro. Boleto variável pede o valor do mês.
 - **Cartão**: escolha o banco e confira o checklist da fatura.
   - Itens ativos vêm marcados. Itens recorrentes podem ser desmarcados, e aí ficam fora só deste mês.
   - **Pausar** tira o item deste mês. Nos meses seguintes ele aparece desmarcado com o badge "pausado". Marcar de novo um item pausado paga o item e reativa a recorrência.

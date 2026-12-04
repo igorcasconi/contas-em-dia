@@ -28,14 +28,35 @@ describe("pay_bill", () => {
     await Promise.all([userA.remove(), userB.remove()]);
   });
 
-  test("fixed bill uses registered amount, ignoring input", async () => {
+  test("fixed bill without amount uses registered amount", async () => {
     const billId = await createBill({ name: "Internet", value_mode: "fixed", amount_cents: 12000 });
 
-    const { data: paymentId, error } = await userA.client.rpc("pay_bill", { p_bill_id: billId, p_amount_cents: 1 });
+    const { data: paymentId, error } = await userA.client.rpc("pay_bill", { p_bill_id: billId });
     expect(error).toBeNull();
 
     const { data: payment } = await userA.client.from("payments").select("*").eq("id", paymentId!).single();
     expect(payment).toMatchObject({ kind: "bill", bill_id: billId, total_cents: 12000, month: currentMonth() });
+  });
+
+  test("fixed bill with amount records it only in the payment", async () => {
+    const billId = await createBill({ name: "Carro", value_mode: "fixed", amount_cents: 80000 });
+
+    const { data: paymentId, error } = await userA.client.rpc("pay_bill", { p_bill_id: billId, p_amount_cents: 85000 });
+    expect(error).toBeNull();
+
+    const { data: payment } = await userA.client.from("payments").select("total_cents").eq("id", paymentId!).single();
+    expect(payment?.total_cents).toBe(85000);
+    const { data: bill } = await userA.client.from("bills").select("amount_cents").eq("id", billId).single();
+    expect(bill?.amount_cents).toBe(80000);
+  });
+
+  test("fixed bill rejects amount not greater than zero", async () => {
+    const billId = await createBill({ name: "Seguro", value_mode: "fixed", amount_cents: 9000 });
+
+    for (const amount of [0, -100]) {
+      const { error } = await userA.client.rpc("pay_bill", { p_bill_id: billId, p_amount_cents: amount });
+      expect(error).toMatchObject({ code: "P0001", message: "Informe um valor maior que zero." });
+    }
   });
 
   test("variable bill requires amount greater than zero", async () => {
