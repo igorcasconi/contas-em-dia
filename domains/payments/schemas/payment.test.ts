@@ -5,12 +5,12 @@ import { payBillSchema, payCardSchema } from "./payment";
 const id = () => crypto.randomUUID();
 
 describe("payBillSchema", () => {
-  test("fixed bill payment has no amount", () => {
+  test("payment without amount keeps it undefined", () => {
     const billId = id();
     expect(payBillSchema.parse({ billId })).toEqual({ billId });
   });
 
-  test("variable bill payment amount in cents", () => {
+  test("payment amount in cents", () => {
     expect(payBillSchema.parse({ billId: id(), amount: "R$ 187,45" }).amount).toBe(18745);
   });
 
